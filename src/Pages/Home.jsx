@@ -64,7 +64,7 @@ const Home = () => {
   return (
     <div>
       <Header onCategorySelect={setSelectedCategory} />
-      <div className="px-65 py-8">
+      <div className="px-55 py-8">
         <h2 className="text-4xl font-bold text-[#3D3D3D]">
           Our Collection Of Products
         </h2>
@@ -90,7 +90,7 @@ const Home = () => {
           Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
           eiusmod tempor incididunt ut labore et dolore magna aliqua.
         </p>
-        <div id="products" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-5 gap-x-8 gap-y-16 mt-8">
+        <div id="products" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-x-8 gap-y-16 mt-8">
           {products.map((p) => (
             <ProductCard product={p} />
           ))}

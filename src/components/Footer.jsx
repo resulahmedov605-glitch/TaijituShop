@@ -2,7 +2,7 @@ import React from "react";
 
 const Footer = () => {
   return (
-    <div className="mt-42 bg-[#666666] w-full h-fit ">
+    <div className="mt-42 bg-[#666666] w-full h-fit overflow-hidden">
       <div className="px-25 py-14 flex items-center justify-center">
         <img
           className="select-none w-350 2xl:w-500"
@@ -244,9 +244,9 @@ const Footer = () => {
           </div>
         </div>
 
-        <hr className="w-screen max-w-[2800px] border-t border-[#DDDDDD]" />
+        <hr className="w-full border-t border-[#DDDDDD]" />
 
-        <div className="w-screen flex items-center justify-center py-8 relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
+        <div className="w-full flex items-center justify-center py-8">
           <p className="text-white text-[17px] font-normal">
             Copyright © 2026 TaijituShop. All rights reserved.
           </p>

@@ -90,11 +90,19 @@ const Home = () => {
           Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do
           eiusmod tempor incididunt ut labore et dolore magna aliqua.
         </p>
-        <div id="products" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-x-8 gap-y-16 mt-8">
-          {products.map((p) => (
-            <ProductCard product={p} />
-          ))}
-        </div>
+        {products.length === 0 ? (
+          <div className="flex items-center justify-center py-20">
+            <p className="text-2xl font-semibold text-[#5e5e5e]">
+              No products found
+            </p>
+          </div>
+        ) : (
+          <div id="products" className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-x-8 gap-y-16 mt-8">
+            {products.map((p) => (
+              <ProductCard product={p} />
+            ))}
+          </div>
+        )}
         <div className="flex items-center justify-center">
           <button
           className="bg-[#282828] py-4 px-6 hover:cursor-pointer rounded-full text-white text-xl font-semibold flex items-center gap-2 transition-transform duration-300 ease-out hover:scale-105 active:scale-95 mt-10"

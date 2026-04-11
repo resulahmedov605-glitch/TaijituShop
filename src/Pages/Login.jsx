@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { toast } from "react-hot-toast";
+import { useTranslation } from "react-i18next";
 
 const Login = () => {
+  const { t } = useTranslation();
   const [showPassword, setShowPassword] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -16,12 +18,12 @@ const Login = () => {
     e.preventDefault();
 
     if (!email.trim()) {
-      toast.error("Please enter your email or phone number!");
+      toast.error(t("pleaseEnterEmailOrPhone"));
       return;
     }
 
     if (!password.trim()) {
-      toast.error("Please enter your password!");
+      toast.error(t("pleaseEnterPassword"));
       return;
     }
 
@@ -33,9 +35,9 @@ const Login = () => {
       }),
       
       {
-        loading: "Logging in...",
-        success: "Login Successful!",
-        error: "Login Failed!",
+        loading: t("loggingIn"),
+        success: t("loginSuccessful"),
+        error: t("loginFailed"),
       }
     ).then(() => {
       navigate("/");
@@ -46,16 +48,16 @@ const Login = () => {
     <div className="px-25 py-8">
       <div className="flex items-stretch justify-stretch rounded-[10px] border border-[#DEDFE1] w-full">
         <div className="w-full h-full pt-7.5 pb-32 pl-10 pr-12">
-          <h2 className="text-4xl font-bold text-[#3D3D3D] mb-4">Login</h2>
+          <h2 className="text-4xl font-bold text-[#3D3D3D] mb-4">{t("login")}</h2>
           <p className="text-[#949494] mb-13.5">
-            Do not have an account,{" "}
+            {t("dontHaveAccount")}{" "}
             <Link to="/signup" className="underline text-[#2B2B2B]">
-              create a new one.
+              {t("createAccount")}
             </Link>
           </p>
           <form className="flex flex-col gap-y-7" onSubmit={handleLogin}>
             <div className="flex flex-col gap-y-2.5">
-              <label>Enter Your Email or Phone</label>
+              <label>{t("enterEmailOrPhone")}</label>
               <div className="w-full h-13 border-2 border-[#00000026] text-md 2xl:text-lg py-2.5 px-3.5 rounded-full shadow-sm transition-all duration-300 focus-within:border-black focus-within:shadow-md">
                 <input
                   type="text"
@@ -67,7 +69,7 @@ const Login = () => {
               </div>
             </div>
             <div className="flex flex-col gap-y-2.5">
-              <label>Enter Your Password</label>
+              <label>{t("enterPassword")}</label>
               <div className="flex items-center w-full h-13 border-2 text-md 2xl:text-lg border-[#00000026] py-2.5 px-3.5 rounded-full shadow-sm transition-all duration-300 focus-within:shadow-md focus-within:border-black">
                 <input
                   type={showPassword ? "text" : "password"}
@@ -126,11 +128,14 @@ const Login = () => {
               type="submit"
               className="hover:cursor-pointer hover:bg-white hover:text-[#282828] border hover:border-[#282828] transition-all duration-300 ease-in-out flex items-center justify-center text-base font-normal w-full h-15 rounded-full text-white bg-[#282828] py-4 px-6"
             >
-              <span>LOGIN</span>
+              <span>{t("loginUpper")}</span>
             </button>
-            <p className="underline text-center text-[#2B2B2B] hover:cursor-pointer">
-              Forgot Your Password?
-            </p>
+            <Link
+              to="/forgot-password"
+              className="underline text-center text-[#2B2B2B] hover:cursor-pointer max-w-fit mx-auto"
+            >
+              {t("forgotPassword")}
+            </Link>
           </form>
         </div>
         <div className="w-full overflow-hidden rounded-r-[10px]">

@@ -1,6 +1,9 @@
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 const Footer = () => {
+  const { t } = useTranslation();
+
   return (
     <div className="mt-42 bg-[#666666] w-full h-fit overflow-hidden">
       <div className="px-25 py-14 flex items-center justify-center">
@@ -21,13 +24,12 @@ const Footer = () => {
             />
 
             <p className="text-[#FAFAFA] text-[33px] 2xl:text-[44px] font-normal">
-              Subscribe To Your Newsletter to Stay <br /> Updated About
-              Discounts
+              {t("subscribeNewsletterLine1")} <br /> {t("subscribeNewsletterLine2")}
             </p>
 
             <div className="relative w-full max-w-88 2xl:max-w-94 mt-10">
               <input
-                placeholder="person@gmail.com"
+                placeholder={t("emailPlaceholder")}
                 type="email"
                 className="border-2 border-[#D3D3D3] bg-[#00000026] rounded-full px-5 py-4 2xl:py-5.5 w-full font-normal text-[#CECCCC] text-[15px] 2xl:text-[16px] focus:outline-none focus:border-[#545454] transition-all duration-300 ease-in-out focus:shadow-2xl pr-14"
               />
@@ -248,7 +250,7 @@ const Footer = () => {
 
         <div className="w-full flex items-center justify-center py-8">
           <p className="text-white text-[17px] font-normal">
-            Copyright © 2026 TaijituShop. All rights reserved.
+            {t("copyright")}
           </p>
         </div>
       </div>

@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from "react";
 import ProductCard from "../components/ProductCard";
 import toast from "react-hot-toast";
+import { useTranslation } from "react-i18next";
 
 const CART_STORAGE_KEY = "taijitu_cart";
 
 const Basket = () => {
+  const { t } = useTranslation();
   const [products, setProducts] = useState([]);
   const [cartItems, setCartItems] = useState([]);
 
@@ -51,7 +53,7 @@ const Basket = () => {
 
   const handleCheckout = () => {
     if (cartItems.length === 0) {
-      toast.error("Basket is Empty!");
+      toast.error(t("basketEmpty") || "Your basket is empty. Please add items before checkout.");
       return;
     }
 
@@ -64,9 +66,9 @@ const Basket = () => {
             }, 1000);
           }),
           {
-            loading: "Placing Order...",
-            success: "Order Placed Successfully!",
-            error: "Failed to Place Order",
+            loading: t("placingOrder") || "Placing your order...",
+            success: t("orderPlaced") || "Order Placed Successfully!",
+            error: t("failedToPlaceOrder") || "Failed to Place Order",
           }
         )
   };
@@ -90,16 +92,16 @@ const Basket = () => {
                 <tr className="text-white h-20">
                   <th className="w-10 bg-[#A6A6A6]"></th>
                   <th className="text-left text-[22px] font-light bg-[#A6A6A6]">
-                    Product
+                    {t("product")}
                   </th>
                   <th className="text-left text-[22px] font-light bg-[#A6A6A6]">
-                    Price
+                    {t("price")}
                   </th>
                   <th className="text-left text-[22px] font-light bg-[#A6A6A6]">
-                    Quantity
+                    {t("quantity")}
                   </th>
                   <th className="text-left text-[22px] font-light bg-[#A6A6A6]">
-                    Total
+                    {t("total")}
                   </th>
                 </tr>
               </thead>
@@ -110,7 +112,7 @@ const Basket = () => {
                       colSpan={5}
                       className="border border-[#EAEAEA] bg-white text-center text-[#717171] text-lg font-medium"
                     >
-                      Your basket is empty.
+                     {t("basketEmpty")}
                     </td>
                   </tr>
                 ) : (
@@ -211,25 +213,26 @@ const Basket = () => {
               </tbody>
             </table>
           </div>
-          <div className="col-span-1 shadow-xl">
+
+          <div className="col-span-1 shadow-xl sticky top-8 h-fit">
             <div className="bg-[#A6A6A6] rounded-t-2xl p-5 h-20 flex items-center text-white shadow-lg justify-between">
-              <h2 className="text-[22px] font-light bg-[#A6A6A6]">Cart Total</h2>
-              <h2 className="text-[22px] font-bold bg-[#A6A6A6]">Amount</h2>
+              <h2 className="text-[22px] font-light bg-[#A6A6A6]">{t("cartTotal")}</h2>
+              <h2 className="text-[22px] font-bold bg-[#A6A6A6]">{t("amount")}</h2>
             </div>
             
             <div className="bg-white border border-t-0 border-[#EAEAEA] shadow-lg">
               <div className="flex justify-between px-5 py-4 border-b border-[#EAEAEA]">
-                <span className="text-base font-normal text-[#3D3D3D]">SUBTOTAL</span>
+                <span className="text-base font-normal text-[#3D3D3D]">{t("subtotal")}</span>
                 <span className="text-lg font-semibold text-[#2F2F2F]">${subtotal || " --"}</span>
               </div>
 
               <div className="flex justify-between px-5 py-4 border-b border-[#EAEAEA]">
-                <span className="text-base font-normal text-[#3D3D3D]">DISCOUNT</span>
+                <span className="text-base font-normal text-[#3D3D3D]">{t("discount")}</span>
                 <span className="text-lg font-semibold text-[#2F2F2F]">${discount || " --"}</span>
               </div>
               
               <div className="flex justify-between px-5 py-4">
-                <span className="text-base font-bold text-[#3D3D3D]">TOTAL</span>
+                <span className="text-base font-bold text-[#3D3D3D]">{t("total")}</span>
                 <span className="text-lg font-bold text-[#1F1F1F]">${grandTotal || " --"}</span>
               </div>
             </div>
@@ -237,16 +240,16 @@ const Basket = () => {
             <button
               type="button"
               onClick={handleCheckout}
-              className="w-full h-14 bg-black rounded-b-2xl text-white text-base font-medium hover:cursor-pointer hover:bg-white hover:text-black border hover:border-black transition-colors duration-200"
+              className="w-full h-16 bg-black rounded-b-2xl text-white text-base font-medium hover:cursor-pointer hover:bg-white hover:text-black border hover:border-black transition-colors duration-200"
             >
-              Proceed To Checkout
+              {t("checkout")}
             </button>
           </div>
         </div>
       </div>
 
       
-      <p className="text-4xl font-bold">You May Also Like</p>
+      <p className="text-4xl font-bold">{t("youMayAlsoLike")}</p>
       <div
         id="products"
         className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 gap-x-8 gap-y-16 mt-8"

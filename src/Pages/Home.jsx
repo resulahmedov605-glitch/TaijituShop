@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import ProductCard from "../components/ProductCard";
+import { toast } from "react-hot-toast";
 
 const Home = () => {
   const [total, setTotal] = useState(0);
@@ -63,7 +64,6 @@ const Home = () => {
   }, [searchText]);
   return (
     <div>
-      <Header onCategorySelect={setSelectedCategory} />
       <div className="px-55 py-8">
         <h2 className="text-4xl font-bold text-[#3D3D3D]">
           Our Collection Of Products
@@ -79,7 +79,14 @@ const Home = () => {
             placeholder="Search An Item"
             className="w-full h-full outline-none text-base font-normal text-black placeholder:text-[#5F5F5F]"
           />
-          <button className="size-10 rounded-full flex justify-center items-center bg-[#666666] hover:bg-[#494949] transition-colors duration-300 ease-in-out hover:cursor-pointer">
+          <button 
+            onClick={() => {
+              if (searchText.trim().length === 0) {
+                toast.error("Input is empty!");
+              }
+            }}
+            className="size-10 rounded-full flex justify-center items-center bg-[#666666] hover:bg-[#494949] transition-colors duration-300 ease-in-out hover:cursor-pointer"
+          >
             <img src="/search.svg" alt="search" className="size-[14.25px]" />
           </button>
         </div>
@@ -108,6 +115,7 @@ const Home = () => {
           className="bg-[#282828] py-4 px-6 hover:cursor-pointer rounded-full text-white text-xl font-semibold flex items-center gap-2 transition-transform duration-300 ease-out hover:scale-105 active:scale-95 mt-10"
             onClick={() => {
               setPage(page + 1);
+              toast.success(`${page * 30} products loaded!`);
             }}
           >
             <span>
@@ -117,7 +125,6 @@ const Home = () => {
           </button>
         </div>
       </div>
-      <Footer />
     </div>
   );
 };

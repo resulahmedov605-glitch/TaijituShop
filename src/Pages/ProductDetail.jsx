@@ -3,6 +3,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { useParams } from "react-router";
 import ProductCard from "../components/ProductCard";
+import { toast } from "react-hot-toast";
 
 const ProductDetail = () => {
   const { id } = useParams();
@@ -16,7 +17,7 @@ const ProductDetail = () => {
         setSelectedImage(data.images[0]);
         if (localStorage.getItem(`product-${data.id}-rating`)) {
           setSelectedStars(
-            parseInt(localStorage.getItem(`product-${data.id}-rating`))
+            parseInt(localStorage.getItem(`product-${data.id}-rating`)),
           );
         }
       });
@@ -47,9 +48,24 @@ const ProductDetail = () => {
     }
   }, [product]);
 
+  const handleAddToCart = () => {
+    const CART_STORAGE_KEY = "taijitu_cart";
+    const storedCart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
+    
+    const existingItem = storedCart.find((item) => item.id === product.id);
+    
+    if (existingItem) {
+      existingItem.quantity = (existingItem.quantity || 1) + quantity;
+    } else {
+      storedCart.push({ ...product, quantity });
+    }
+    
+    localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(storedCart));
+    toast.success(`"${product.title}" - added to cart!`);
+  };
+
   return (
     <>
-      <Header />
       <div className="px-25 max-w-750 mx-auto">
         {product && (
           <div className="py-8 w-full">
@@ -81,7 +97,7 @@ const ProductDetail = () => {
                     </div>
                   ))}
                 </div>
-                <div className="bg-[#A6A6A6] max-w-[910px] self-stretch rounded-lg border border-[#848484]">
+                <div className="bg-[#A6A6A6] max-w-227.5 self-stretch rounded-lg border border-[#848484]">
                   <img
                     src={selectedImage}
                     alt="product"
@@ -110,7 +126,7 @@ const ProductDetail = () => {
                   <p className="text-[30px] font-normal text-[#414141]">
                     ${product.price.toFixed(2)}
                   </p>
-                  <span className="select-none text-[35px] font-[200] mb-2.5">
+                  <span className="select-none text-[35px] font-extralight mb-2.5">
                     |
                   </span>
                   <div className="flex items-center gap-x-1">
@@ -187,7 +203,10 @@ const ProductDetail = () => {
                       </svg>
                     </button>
                   </div>
-                  <button className="hover:cursor-pointer hover:bg-white hover:text-[#282828] border hover:border-[#282828] transition-all duration-300 ease-in-out flex items-center justify-center text-[18px] font-bold w-[75%] h-12.25 rounded-full text-white bg-[#282828] py-4 px-6">
+                  <button 
+                    onClick={handleAddToCart}
+                    className="hover:cursor-pointer hover:bg-white hover:text-[#282828] border hover:border-[#282828] transition-all duration-300 ease-in-out flex items-center justify-center text-[18px] font-bold w-[75%] h-12.25 rounded-full text-white bg-[#282828] py-4 px-6"
+                  >
                     <span>Add to Cart</span>
                   </button>
                 </div>
@@ -400,26 +419,26 @@ const ProductDetail = () => {
                         <p className="text-[#3D3D3D] text-[16px] lg:text-[18px] font-medium mb-2">
                           Your Name:
                         </p>
-                        <input 
+                        <input
                           placeholder="John Doe"
-                          className="border border-[#D3D3D3] rounded-full px-5 py-3 w-full text-[15px] lg:text-[16px] focus:outline-none focus:border-[#414141] transition-all duration-300 ease-in-out focus:shadow-lg" 
-                          type="text" 
+                          className="border border-[#D3D3D3] rounded-full px-5 py-3 w-full text-[15px] lg:text-[16px] focus:outline-none focus:border-[#414141] transition-all duration-300 ease-in-out focus:shadow-lg"
+                          type="text"
                         />
                       </div>
                       <div>
                         <p className="text-[#3D3D3D] text-[16px] lg:text-[18px] font-medium mb-2">
                           Your Email:
                         </p>
-                        <input 
+                        <input
                           placeholder="person@gmail.com"
-                          className="border border-[#D3D3D3] rounded-full px-5 py-3 w-full text-[15px] lg:text-[16px] focus:outline-none focus:border-[#414141] transition-all duration-300 ease-in-out focus:shadow-lg" 
-                          type="email" 
+                          className="border border-[#D3D3D3] rounded-full px-5 py-3 w-full text-[15px] lg:text-[16px] focus:outline-none focus:border-[#414141] transition-all duration-300 ease-in-out focus:shadow-lg"
+                          type="email"
                         />
                       </div>
                     </div>
 
                     <div className="mb-6">
-                      <textarea 
+                      <textarea
                         placeholder="Write your review..."
                         className="border border-[#D3D3D3] rounded-3xl px-5 py-4 w-full text-[15px] lg:text-[16px] focus:outline-none focus:border-[#414141] resize-none transition-all duration-300 ease-in-out focus:shadow-lg"
                         rows="6"
@@ -459,20 +478,19 @@ const ProductDetail = () => {
             </div>
 
             <div className="mt-42">
-                <p className="text-[#3D3D3D] text-[36px] font-bold mb-8">Similar Products</p>
+              <p className="text-[#3D3D3D] text-[36px] font-bold mb-8">
+                Similar Products
+              </p>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                    {similarProducts.map((product) => (
-                      <ProductCard key={product.id} product={product} />
-                    ))}
-                </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                {similarProducts.map((product) => (
+                  <ProductCard key={product.id} product={product} />
+                ))}
+              </div>
             </div>
-
-            
           </div>
         )}
       </div>
-      <Footer />
     </>
   );
 };

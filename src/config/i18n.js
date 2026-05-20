@@ -4,9 +4,469 @@ import { initReactI18next } from "react-i18next";
 // the translations
 // (tip move them in a JSON file and import them,
 // or even better, manage them separated from your code: https://react.i18next.com/guides/multiple-translation-files)
+const mainPageTranslations = {
+  en: {
+    mainHeroTitle:
+      "Crafting Comfort, Redefining Spaces. Your Home, Your Signature Style!",
+    mainHeroText:
+      "Explore carefully selected furniture, decor, and daily essentials made to make every room feel warmer, smarter, and more personal.",
+    mainFeaturedProducts: "Featured Products",
+    mainFeaturedText:
+      "Fresh picks from the collection, chosen for comfort, utility, and clean everyday style.",
+    mainCategoriesTitle: "View Our Range Of Categories",
+    mainCategoriesText:
+      "Move through the store by room, mood, or purpose and find the pieces that fit your space.",
+    mainBedroomFurniture: "Bedroom Furniture",
+    mainLivingRoomFurniture: "Living Room Furniture",
+    mainDiningRoomFurniture: "Dining Room Furniture",
+    mainSofaSets: "Sofa Sets",
+    mainPopularProducts: "Most Popular Products",
+    mainPopularText:
+      "Customer favorites with practical pricing, clean design, and reliable everyday value.",
+    mainViewAll: "View All",
+    mainUniqueTitle: "Have a Look at Our Unique Selling Proportions",
+    mainReadMore: "Read More",
+    mainUniqueText:
+      "TaijituShop brings together useful products, clear prices, fast shopping flows, and simple support so every order feels easy from browsing to checkout.",
+    mainMetricOneText:
+      "Customers appreciate the smooth shopping experience and product variety.",
+    mainMetricTwoText:
+      "Orders are handled with consistent care from cart to delivery.",
+    mainLatestOngoings: "Latest Ongoings",
+    mainLatestText:
+      "Ideas, room updates, and shopping notes from the TaijituShop world.",
+    mainReadAllBlogs: "Read All Blogs",
+    mainBlogTitle1:
+      "Small Styling Changes That Make a Room Feel More Finished",
+    mainBlogTitle2:
+      "How to Choose Everyday Products That Actually Last",
+    mainBlogTitle3:
+      "Simple Ways to Build a Cleaner, More Useful Home Setup",
+    mainFaqTitle: "Frequently Asked Questions",
+    mainFaqText:
+      "Quick answers about shopping, delivery, product selection, and support.",
+    mainAskQuestion: "Ask A Question",
+    mainFaqQuestion1: "How can I find the right product category?",
+    mainFaqAnswer1:
+      "Use the category menu or the category cards on the home page. They will take you directly to filtered products.",
+    mainFaqQuestion2: "Can I add products to the basket from the home page?",
+    mainFaqAnswer2:
+      "Yes. Press the plus button on a product card and the item will be added to your basket immediately.",
+    mainFaqQuestion3: "Where can I review my selected products?",
+    mainFaqAnswer3:
+      "Open the basket from the header to review products, update quantities, remove items, or continue to checkout.",
+    mainFaqQuestion4: "Does the site support multiple languages?",
+    mainFaqAnswer4:
+      "Yes. Use the language switcher in the header and the page content will update with your selected language.",
+    mainAddedToCart: "\"{{name}}\" added to basket!",
+    mainQuantityIncreased: "\"{{name}}\" quantity increased!",
+    mainProductsLoadError: "Products could not be loaded. Please try again.",
+  },
+  aze: {
+    mainHeroTitle:
+      "Rahatlıq Yaradın, Məkanları Yenidən Qurun. Eviniz, Sizin Üslubunuz!",
+    mainHeroText:
+      "Hər otağı daha isti, ağıllı və şəxsi göstərən mebel, dekor və gündəlik məhsulları kəşf edin.",
+    mainFeaturedProducts: "Seçilmiş Məhsullar",
+    mainFeaturedText:
+      "Rahatlıq, istifadə rahatlığı və təmiz gündəlik üslub üçün seçilmiş yeni məhsullar.",
+    mainCategoriesTitle: "Kateqoriyalarımıza Baxın",
+    mainCategoriesText:
+      "Mağazada otağa, üsluba və ehtiyaca görə hərəkət edin və məkanınıza uyğun məhsulları tapın.",
+    mainBedroomFurniture: "Yataq Otağı Mebeli",
+    mainLivingRoomFurniture: "Qonaq Otağı Mebeli",
+    mainDiningRoomFurniture: "Yemək Otağı Mebeli",
+    mainSofaSets: "Divan Dəstləri",
+    mainPopularProducts: "Ən Populyar Məhsullar",
+    mainPopularText:
+      "Təmiz dizaynı, əlverişli qiyməti və gündəlik dəyəri ilə müştərilərin sevimliləri.",
+    mainViewAll: "Hamısına Bax",
+    mainUniqueTitle: "Bizim Üstünlüklərimizə Nəzər Salın",
+    mainReadMore: "Daha Ətraflı",
+    mainUniqueText:
+      "TaijituShop faydalı məhsulları, aydın qiymətləri, rahat alış prosesini və sadə dəstəyi bir araya gətirir.",
+    mainMetricOneText:
+      "Müştərilər rahat alış təcrübəsini və məhsul müxtəlifliyini bəyənir.",
+    mainMetricTwoText:
+      "Sifarişlər səbətdən çatdırılmaya qədər diqqətlə idarə olunur.",
+    mainLatestOngoings: "Ən Son Yeniliklər",
+    mainLatestText:
+      "TaijituShop dünyasından ideyalar, otaq yenilikləri və alış məsləhətləri.",
+    mainReadAllBlogs: "Bütün Bloqları Oxu",
+    mainBlogTitle1:
+      "Otağı Daha Tam Göstərən Kiçik Dekor Dəyişiklikləri",
+    mainBlogTitle2:
+      "Həqiqətən Uzunömürlü Gündəlik Məhsulları Necə Seçmək Olar",
+    mainBlogTitle3:
+      "Daha Təmiz və Faydalı Ev Quruluşu Üçün Sadə Yollar",
+    mainFaqTitle: "Tez-Tez Verilən Suallar",
+    mainFaqText:
+      "Alış, çatdırılma, məhsul seçimi və dəstək haqqında qısa cavablar.",
+    mainAskQuestion: "Sual Ver",
+    mainFaqQuestion1: "Düzgün məhsul kateqoriyasını necə tapa bilərəm?",
+    mainFaqAnswer1:
+      "Header-dəki kateqoriya menyusundan və ya ana səhifədəki category kartlarından istifadə edin.",
+    mainFaqQuestion2: "Ana səhifədən məhsulu səbətə əlavə edə bilərəm?",
+    mainFaqAnswer2:
+      "Bəli. Məhsul kartındakı plus düyməsinə basanda məhsul dərhal səbətə əlavə olunur.",
+    mainFaqQuestion3: "Seçdiyim məhsullara harada baxa bilərəm?",
+    mainFaqAnswer3:
+      "Header-dən səbəti açaraq məhsullara baxa, miqdarı dəyişə, silə və checkout-a keçə bilərsiniz.",
+    mainFaqQuestion4: "Sayt bir neçə dili dəstəkləyir?",
+    mainFaqAnswer4:
+      "Bəli. Header-dəki dil seçimini dəyişin, səhifə məzmunu seçdiyiniz dilə uyğun yenilənəcək.",
+    mainAddedToCart: "\"{{name}}\" səbətə əlavə olundu!",
+    mainQuantityIncreased: "\"{{name}}\" miqdarı artırıldı!",
+    mainProductsLoadError: "Məhsullar yüklənmədi. Yenidən cəhd edin.",
+  },
+  tr: {
+    mainHeroTitle:
+      "Konfor Yaratın, Alanları Yeniden Tanımlayın. Eviniz, Sizin Tarzınız!",
+    mainHeroText:
+      "Her odayı daha sıcak, akıllı ve kişisel yapan mobilya, dekor ve günlük ürünleri keşfedin.",
+    mainFeaturedProducts: "Öne Çıkan Ürünler",
+    mainFeaturedText:
+      "Konfor, kullanım kolaylığı ve sade günlük stil için seçilmiş yeni ürünler.",
+    mainCategoriesTitle: "Kategori Çeşitlerimize Göz Atın",
+    mainCategoriesText:
+      "Mağazada oda, tarz veya ihtiyaca göre ilerleyin ve alanınıza uygun parçaları bulun.",
+    mainBedroomFurniture: "Yatak Odası Mobilyası",
+    mainLivingRoomFurniture: "Oturma Odası Mobilyası",
+    mainDiningRoomFurniture: "Yemek Odası Mobilyası",
+    mainSofaSets: "Koltuk Takımları",
+    mainPopularProducts: "En Popüler Ürünler",
+    mainPopularText:
+      "Pratik fiyatları, temiz tasarımı ve günlük değeriyle müşteri favorileri.",
+    mainViewAll: "Tümünü Gör",
+    mainUniqueTitle: "Benzersiz Satış Avantajlarımıza Göz Atın",
+    mainReadMore: "Daha Fazla Oku",
+    mainUniqueText:
+      "TaijituShop kullanışlı ürünleri, net fiyatları, hızlı alışveriş akışını ve basit desteği bir araya getirir.",
+    mainMetricOneText:
+      "Müşteriler sorunsuz alışveriş deneyimini ve ürün çeşitliliğini beğenir.",
+    mainMetricTwoText:
+      "Siparişler sepetten teslimata kadar düzenli bir özenle yönetilir.",
+    mainLatestOngoings: "Son Gelişmeler",
+    mainLatestText:
+      "TaijituShop dünyasından fikirler, oda güncellemeleri ve alışveriş notları.",
+    mainReadAllBlogs: "Tüm Blogları Oku",
+    mainBlogTitle1:
+      "Bir Odayı Daha Tam Gösteren Küçük Stil Değişiklikleri",
+    mainBlogTitle2:
+      "Gerçekten Dayanan Günlük Ürünler Nasıl Seçilir",
+    mainBlogTitle3:
+      "Daha Temiz ve Kullanışlı Bir Ev Düzeni Kurmanın Basit Yolları",
+    mainFaqTitle: "Sıkça Sorulan Sorular",
+    mainFaqText:
+      "Alışveriş, teslimat, ürün seçimi ve destek hakkında hızlı cevaplar.",
+    mainAskQuestion: "Soru Sor",
+    mainFaqQuestion1: "Doğru ürün kategorisini nasıl bulabilirim?",
+    mainFaqAnswer1:
+      "Kategori menüsünü veya ana sayfadaki kategori kartlarını kullanın.",
+    mainFaqQuestion2: "Ana sayfadan sepete ürün ekleyebilir miyim?",
+    mainFaqAnswer2:
+      "Evet. Ürün kartındaki plus düğmesine basınca ürün hemen sepete eklenir.",
+    mainFaqQuestion3: "Seçtiğim ürünleri nerede inceleyebilirim?",
+    mainFaqAnswer3:
+      "Header'dan sepeti açarak ürünleri inceleyebilir, miktarları güncelleyebilir veya checkout'a geçebilirsiniz.",
+    mainFaqQuestion4: "Site birden fazla dili destekliyor mu?",
+    mainFaqAnswer4:
+      "Evet. Header'daki dil seçiciyi kullanın, sayfa içeriği seçtiğiniz dile göre yenilenir.",
+    mainAddedToCart: "\"{{name}}\" sepete eklendi!",
+    mainQuantityIncreased: "\"{{name}}\" miktarı artırıldı!",
+    mainProductsLoadError: "Ürünler yüklenemedi. Lütfen tekrar deneyin.",
+  },
+  ru: {
+    mainHeroTitle:
+      "Создайте комфорт, переосмыслите пространство. Ваш дом, ваш стиль!",
+    mainHeroText:
+      "Откройте мебель, декор и полезные товары, которые делают каждую комнату теплее, удобнее и индивидуальнее.",
+    mainFeaturedProducts: "Избранные товары",
+    mainFeaturedText:
+      "Новые товары, выбранные за комфорт, практичность и чистый повседневный стиль.",
+    mainCategoriesTitle: "Посмотрите наши категории",
+    mainCategoriesText:
+      "Переходите по комнатам, настроению или назначению и находите товары для своего пространства.",
+    mainBedroomFurniture: "Мебель для спальни",
+    mainLivingRoomFurniture: "Мебель для гостиной",
+    mainDiningRoomFurniture: "Мебель для столовой",
+    mainSofaSets: "Диваны",
+    mainPopularProducts: "Самые популярные товары",
+    mainPopularText:
+      "Любимые товары покупателей с понятной ценой, чистым дизайном и ежедневной пользой.",
+    mainViewAll: "Смотреть все",
+    mainUniqueTitle: "Посмотрите на наши преимущества",
+    mainReadMore: "Подробнее",
+    mainUniqueText:
+      "TaijituShop объединяет полезные товары, понятные цены, быстрый процесс покупки и простую поддержку.",
+    mainMetricOneText:
+      "Покупатели ценят удобный опыт покупок и разнообразие товаров.",
+    mainMetricTwoText:
+      "Заказы обрабатываются внимательно от корзины до доставки.",
+    mainLatestOngoings: "Последние новости",
+    mainLatestText:
+      "Идеи, обновления комнат и заметки о покупках из мира TaijituShop.",
+    mainReadAllBlogs: "Читать все блоги",
+    mainBlogTitle1:
+      "Небольшие изменения в стиле, которые делают комнату завершенной",
+    mainBlogTitle2:
+      "Как выбирать повседневные товары, которые действительно служат долго",
+    mainBlogTitle3:
+      "Простые способы создать более чистое и полезное домашнее пространство",
+    mainFaqTitle: "Часто задаваемые вопросы",
+    mainFaqText:
+      "Короткие ответы о покупках, доставке, выборе товаров и поддержке.",
+    mainAskQuestion: "Задать вопрос",
+    mainFaqQuestion1: "Как найти правильную категорию товара?",
+    mainFaqAnswer1:
+      "Используйте меню категорий или карточки категорий на главной странице.",
+    mainFaqQuestion2: "Можно ли добавить товар в корзину с главной страницы?",
+    mainFaqAnswer2:
+      "Да. Нажмите кнопку plus на карточке товара, и он сразу добавится в корзину.",
+    mainFaqQuestion3: "Где посмотреть выбранные товары?",
+    mainFaqAnswer3:
+      "Откройте корзину в header, чтобы проверить товары, изменить количество, удалить позиции или перейти к checkout.",
+    mainFaqQuestion4: "Сайт поддерживает несколько языков?",
+    mainFaqAnswer4:
+      "Да. Используйте переключатель языка в header, и контент страницы обновится.",
+    mainAddedToCart: "\"{{name}}\" добавлен в корзину!",
+    mainQuantityIncreased: "Количество \"{{name}}\" увеличено!",
+    mainProductsLoadError: "Не удалось загрузить товары. Попробуйте снова.",
+  },
+  fr: {
+    mainHeroTitle:
+      "Créez le confort, redéfinissez les espaces. Votre maison, votre style!",
+    mainHeroText:
+      "Découvrez des meubles, de la déco et des essentiels qui rendent chaque pièce plus chaleureuse, pratique et personnelle.",
+    mainFeaturedProducts: "Produits en vedette",
+    mainFeaturedText:
+      "Des nouveautés choisies pour le confort, l'utilité et un style quotidien épuré.",
+    mainCategoriesTitle: "Découvrez nos catégories",
+    mainCategoriesText:
+      "Parcourez la boutique par pièce, ambiance ou besoin pour trouver les articles adaptés.",
+    mainBedroomFurniture: "Meubles de chambre",
+    mainLivingRoomFurniture: "Meubles de salon",
+    mainDiningRoomFurniture: "Meubles de salle à manger",
+    mainSofaSets: "Canapés",
+    mainPopularProducts: "Produits les plus populaires",
+    mainPopularText:
+      "Les favoris des clients avec des prix clairs, un design simple et une vraie valeur au quotidien.",
+    mainViewAll: "Voir tout",
+    mainUniqueTitle: "Découvrez nos avantages uniques",
+    mainReadMore: "Lire plus",
+    mainUniqueText:
+      "TaijituShop réunit des produits utiles, des prix clairs, un parcours d'achat rapide et un support simple.",
+    mainMetricOneText:
+      "Les clients apprécient l'expérience d'achat fluide et la variété des produits.",
+    mainMetricTwoText:
+      "Les commandes sont suivies avec soin du panier à la livraison.",
+    mainLatestOngoings: "Dernières actualités",
+    mainLatestText:
+      "Idées, mises à jour de pièces et notes shopping de l'univers TaijituShop.",
+    mainReadAllBlogs: "Lire tous les blogs",
+    mainBlogTitle1:
+      "Petits changements de style pour rendre une pièce plus aboutie",
+    mainBlogTitle2:
+      "Comment choisir des produits du quotidien qui durent vraiment",
+    mainBlogTitle3:
+      "Des façons simples de créer un intérieur plus propre et utile",
+    mainFaqTitle: "Questions fréquentes",
+    mainFaqText:
+      "Réponses rapides sur les achats, la livraison, le choix des produits et le support.",
+    mainAskQuestion: "Poser une question",
+    mainFaqQuestion1: "Comment trouver la bonne catégorie de produit?",
+    mainFaqAnswer1:
+      "Utilisez le menu des catégories ou les cartes de catégories sur la page d'accueil.",
+    mainFaqQuestion2: "Puis-je ajouter un produit au panier depuis l'accueil?",
+    mainFaqAnswer2:
+      "Oui. Appuyez sur le bouton plus d'une carte produit pour l'ajouter immédiatement au panier.",
+    mainFaqQuestion3: "Où voir les produits sélectionnés?",
+    mainFaqAnswer3:
+      "Ouvrez le panier depuis le header pour vérifier les produits, modifier les quantités ou passer au checkout.",
+    mainFaqQuestion4: "Le site prend-il en charge plusieurs langues?",
+    mainFaqAnswer4:
+      "Oui. Utilisez le sélecteur de langue dans le header et le contenu sera mis à jour.",
+    mainAddedToCart: "\"{{name}}\" ajouté au panier!",
+    mainQuantityIncreased: "Quantité de \"{{name}}\" augmentée!",
+    mainProductsLoadError: "Impossible de charger les produits. Réessayez.",
+  },
+  de: {
+    mainHeroTitle:
+      "Komfort gestalten, Räume neu definieren. Ihr Zuhause, Ihr Stil!",
+    mainHeroText:
+      "Entdecken Sie Möbel, Deko und Alltagsprodukte, die jeden Raum wärmer, smarter und persönlicher machen.",
+    mainFeaturedProducts: "Ausgewählte Produkte",
+    mainFeaturedText:
+      "Neue Favoriten, ausgewählt für Komfort, Nutzen und klaren Alltagsstil.",
+    mainCategoriesTitle: "Unsere Kategorien ansehen",
+    mainCategoriesText:
+      "Stöbern Sie nach Raum, Stimmung oder Zweck und finden Sie passende Produkte.",
+    mainBedroomFurniture: "Schlafzimmermöbel",
+    mainLivingRoomFurniture: "Wohnzimmermöbel",
+    mainDiningRoomFurniture: "Esszimmermöbel",
+    mainSofaSets: "Sofasets",
+    mainPopularProducts: "Beliebteste Produkte",
+    mainPopularText:
+      "Kundenfavoriten mit fairen Preisen, klarem Design und praktischem Alltagswert.",
+    mainViewAll: "Alle ansehen",
+    mainUniqueTitle: "Sehen Sie unsere besonderen Vorteile",
+    mainReadMore: "Mehr lesen",
+    mainUniqueText:
+      "TaijituShop verbindet nützliche Produkte, klare Preise, schnelle Einkaufsabläufe und einfache Unterstützung.",
+    mainMetricOneText:
+      "Kunden schätzen das reibungslose Einkaufserlebnis und die Produktvielfalt.",
+    mainMetricTwoText:
+      "Bestellungen werden vom Warenkorb bis zur Lieferung sorgfältig betreut.",
+    mainLatestOngoings: "Neueste Updates",
+    mainLatestText:
+      "Ideen, Raumupdates und Shopping-Notizen aus der TaijituShop-Welt.",
+    mainReadAllBlogs: "Alle Blogs lesen",
+    mainBlogTitle1:
+      "Kleine Stiländerungen, die einen Raum fertiger wirken lassen",
+    mainBlogTitle2:
+      "So wählen Sie Alltagsprodukte, die wirklich lange halten",
+    mainBlogTitle3:
+      "Einfache Wege zu einem saubereren und nützlicheren Zuhause",
+    mainFaqTitle: "Häufig gestellte Fragen",
+    mainFaqText:
+      "Kurze Antworten zu Einkauf, Lieferung, Produktauswahl und Support.",
+    mainAskQuestion: "Frage stellen",
+    mainFaqQuestion1: "Wie finde ich die richtige Produktkategorie?",
+    mainFaqAnswer1:
+      "Nutzen Sie das Kategorienmenü oder die Kategorie-Karten auf der Startseite.",
+    mainFaqQuestion2: "Kann ich Produkte von der Startseite in den Warenkorb legen?",
+    mainFaqAnswer2:
+      "Ja. Drücken Sie die Plus-Schaltfläche auf einer Produktkarte.",
+    mainFaqQuestion3: "Wo kann ich meine ausgewählten Produkte prüfen?",
+    mainFaqAnswer3:
+      "Öffnen Sie den Warenkorb im Header, um Produkte zu prüfen, Mengen zu ändern oder zum Checkout zu gehen.",
+    mainFaqQuestion4: "Unterstützt die Seite mehrere Sprachen?",
+    mainFaqAnswer4:
+      "Ja. Nutzen Sie den Sprachumschalter im Header, dann aktualisiert sich der Inhalt.",
+    mainAddedToCart: "\"{{name}}\" wurde in den Warenkorb gelegt!",
+    mainQuantityIncreased: "Menge von \"{{name}}\" wurde erhöht!",
+    mainProductsLoadError: "Produkte konnten nicht geladen werden. Bitte erneut versuchen.",
+  },
+  es: {
+    mainHeroTitle:
+      "Crea comodidad, redefine espacios. Tu hogar, tu estilo!",
+    mainHeroText:
+      "Descubre muebles, decoración y productos diarios que hacen cada habitación más cálida, útil y personal.",
+    mainFeaturedProducts: "Productos destacados",
+    mainFeaturedText:
+      "Selecciones recientes por comodidad, utilidad y estilo diario limpio.",
+    mainCategoriesTitle: "Explora nuestras categorías",
+    mainCategoriesText:
+      "Muévete por la tienda según habitación, estilo o necesidad y encuentra piezas para tu espacio.",
+    mainBedroomFurniture: "Muebles de dormitorio",
+    mainLivingRoomFurniture: "Muebles de sala",
+    mainDiningRoomFurniture: "Muebles de comedor",
+    mainSofaSets: "Juegos de sofá",
+    mainPopularProducts: "Productos más populares",
+    mainPopularText:
+      "Favoritos de clientes con precios claros, diseño limpio y valor diario.",
+    mainViewAll: "Ver todo",
+    mainUniqueTitle: "Mira nuestras ventajas únicas",
+    mainReadMore: "Leer más",
+    mainUniqueText:
+      "TaijituShop reúne productos útiles, precios claros, compras rápidas y soporte simple.",
+    mainMetricOneText:
+      "Los clientes valoran la experiencia de compra fluida y la variedad.",
+    mainMetricTwoText:
+      "Los pedidos se gestionan con cuidado desde el carrito hasta la entrega.",
+    mainLatestOngoings: "Últimas novedades",
+    mainLatestText:
+      "Ideas, actualizaciones de espacios y notas de compra de TaijituShop.",
+    mainReadAllBlogs: "Leer todos los blogs",
+    mainBlogTitle1:
+      "Pequeños cambios de estilo que hacen que una habitación se vea completa",
+    mainBlogTitle2:
+      "Cómo elegir productos diarios que realmente duran",
+    mainBlogTitle3:
+      "Formas simples de crear un hogar más limpio y útil",
+    mainFaqTitle: "Preguntas frecuentes",
+    mainFaqText:
+      "Respuestas rápidas sobre compras, entrega, selección de productos y soporte.",
+    mainAskQuestion: "Hacer una pregunta",
+    mainFaqQuestion1: "Cómo encuentro la categoría correcta?",
+    mainFaqAnswer1:
+      "Usa el menú de categorías o las tarjetas de categorías en la página principal.",
+    mainFaqQuestion2: "Puedo añadir productos al carrito desde la página principal?",
+    mainFaqAnswer2:
+      "Sí. Pulsa el botón plus en una tarjeta de producto y se añadirá al carrito.",
+    mainFaqQuestion3: "Dónde reviso mis productos seleccionados?",
+    mainFaqAnswer3:
+      "Abre el carrito desde el header para revisar productos, cambiar cantidades o continuar al checkout.",
+    mainFaqQuestion4: "El sitio admite varios idiomas?",
+    mainFaqAnswer4:
+      "Sí. Usa el selector de idioma en el header y el contenido se actualizará.",
+    mainAddedToCart: "\"{{name}}\" añadido al carrito!",
+    mainQuantityIncreased: "Cantidad de \"{{name}}\" aumentada!",
+    mainProductsLoadError: "No se pudieron cargar los productos. Inténtalo de nuevo.",
+  },
+  it: {
+    mainHeroTitle:
+      "Crea comfort, ridefinisci gli spazi. La tua casa, il tuo stile!",
+    mainHeroText:
+      "Scopri mobili, decorazioni e prodotti quotidiani che rendono ogni stanza più calda, utile e personale.",
+    mainFeaturedProducts: "Prodotti in evidenza",
+    mainFeaturedText:
+      "Novità scelte per comfort, utilità e uno stile quotidiano pulito.",
+    mainCategoriesTitle: "Scopri le nostre categorie",
+    mainCategoriesText:
+      "Naviga per stanza, stile o necessità e trova gli articoli adatti al tuo spazio.",
+    mainBedroomFurniture: "Mobili per camera da letto",
+    mainLivingRoomFurniture: "Mobili per soggiorno",
+    mainDiningRoomFurniture: "Mobili per sala da pranzo",
+    mainSofaSets: "Set di divani",
+    mainPopularProducts: "Prodotti più popolari",
+    mainPopularText:
+      "Preferiti dai clienti con prezzi chiari, design pulito e valore quotidiano.",
+    mainViewAll: "Vedi tutto",
+    mainUniqueTitle: "Dai un'occhiata ai nostri vantaggi unici",
+    mainReadMore: "Leggi di più",
+    mainUniqueText:
+      "TaijituShop unisce prodotti utili, prezzi chiari, acquisti rapidi e supporto semplice.",
+    mainMetricOneText:
+      "I clienti apprezzano l'esperienza di acquisto fluida e la varietà.",
+    mainMetricTwoText:
+      "Gli ordini sono seguiti con cura dal carrello alla consegna.",
+    mainLatestOngoings: "Ultime novità",
+    mainLatestText:
+      "Idee, aggiornamenti per la casa e note shopping dal mondo TaijituShop.",
+    mainReadAllBlogs: "Leggi tutti i blog",
+    mainBlogTitle1:
+      "Piccoli cambiamenti di stile che rendono una stanza più completa",
+    mainBlogTitle2:
+      "Come scegliere prodotti quotidiani che durano davvero",
+    mainBlogTitle3:
+      "Modi semplici per creare una casa più pulita e utile",
+    mainFaqTitle: "Domande frequenti",
+    mainFaqText:
+      "Risposte rapide su acquisti, consegna, scelta dei prodotti e supporto.",
+    mainAskQuestion: "Fai una domanda",
+    mainFaqQuestion1: "Come trovo la categoria giusta?",
+    mainFaqAnswer1:
+      "Usa il menu categorie o le card delle categorie nella home page.",
+    mainFaqQuestion2: "Posso aggiungere prodotti al carrello dalla home?",
+    mainFaqAnswer2:
+      "Sì. Premi il pulsante plus sulla card del prodotto e verrà aggiunto subito.",
+    mainFaqQuestion3: "Dove posso controllare i prodotti selezionati?",
+    mainFaqAnswer3:
+      "Apri il carrello dall'header per controllare i prodotti, modificare le quantità o andare al checkout.",
+    mainFaqQuestion4: "Il sito supporta più lingue?",
+    mainFaqAnswer4:
+      "Sì. Usa il selettore lingua nell'header e il contenuto si aggiornerà.",
+    mainAddedToCart: "\"{{name}}\" aggiunto al carrello!",
+    mainQuantityIncreased: "Quantità di \"{{name}}\" aumentata!",
+    mainProductsLoadError: "Impossibile caricare i prodotti. Riprova.",
+  },
+};
+
 const resources = {
   en: {
     translation: {
+      ...mainPageTranslations.en,
       homeHeader: "Our Collection Of Products",
       searchPlaceholder: "Search An Item",
       inputError: "Input is empty!",
@@ -78,11 +538,29 @@ const resources = {
       subscribeNewsletterLine2: "Updated About Discounts",
       emailPlaceholder: "person@gmail.com",
       copyright: "Copyright © 2026 TaijituShop. All rights reserved.",
+      aboutCompany: "Free worldwide shipping on all orders over $100",
+      shippingAndReturns1: "Delivers in: 3-7 Working Days",
+      shippingAndReturns: "Shipping & Returns",
+      description: "Description",
+      reviews: "Reviews",
+      like: "Like",
+      reply: "Reply",
+      postReview: "Post Review",
+      yourName: "Your Name:",
+      yourEmail: "Your Email:",
+      yourRatings: "Your Ratings:",
+      similarProducts: "Similar Products",
+      productListing: "Product Listing",
+      categoryLabel: "Category:",
+      addToCart: "Add to Cart",
+      buyNow: "Buy Now",
+        totalLabel: "Total:"
     },
   },
 
   tr: {
     translation: {
+      ...mainPageTranslations.tr,
       homeHeader: "Ürün Koleksiyonumuz",
       searchPlaceholder: "Bir Ürün Arayın",
       inputError: "Arama boş!",
@@ -156,11 +634,29 @@ const resources = {
       subscribeNewsletterLine2: "Hakkında Güncel Kalın",
       emailPlaceholder: "person@gmail.com",
       copyright: "Telif Hakkı © 2026 TaijituShop. Tüm hakları saklıdır.",
+      aboutCompany: "Tüm siparişlerde 100$ üzeri ücretsiz dünya çapında kargo",
+      shippingAndReturns1: "Teslimat: 3-7 İş Günü",
+      shippingAndReturns: "Kargo ve İade",
+      description: "Açıklama",
+      reviews: "Yorumlar",
+        like: "Beğen",
+        reply: "Yanıtla",
+        postReview: "Yorumu Gönder",
+        yourName: "Adınız:",
+        yourEmail: "E-posta Adresiniz:",
+        yourRatings: "Değerlendirmeniz:",
+        similarProducts: "Benzer Ürünler",
+          productListing: "Ürün Listesi",
+          categoryLabel: "Kategori:",
+          addToCart: "Sepete Ekle",
+          buyNow: "Şimdi Satın Al",
+          totalLabel: "Toplam:"
     },
   },
 
   ru: {
     translation: {
+      ...mainPageTranslations.ru,
       homeHeader: "Наша коллекция продуктов",
       searchPlaceholder: "Поиск товара",
       inputError: "Поле поиска пусто!",
@@ -234,11 +730,29 @@ const resources = {
       subscribeNewsletterLine2: "в курсе скидок",
       emailPlaceholder: "person@gmail.com",
       copyright: "Авторское право © 2026 TaijituShop. Все права защищены.",
+        aboutCompany: "Бесплатная доставка по всему миру для всех заказов свыше $100",
+        shippingAndReturns1: "Доставка: 3-7 рабочих дней",
+        shippingAndReturns: "Доставка и возврат",
+        description: "Описание",
+        reviews: "Отзывы",
+          like: "Нравится",
+          reply: "Ответить",
+          postReview: "Оставить отзыв",
+          yourName: "Ваше имя:",
+          yourEmail: "Ваш адрес электронной почты:",
+          yourRatings: "Ваша оценка:",
+          similarProducts: "Похожие товары",
+          productListing: "Список продуктов",
+            categoryLabel: "Категория:",
+          addToCart: "Добавить в корзину",
+          buyNow: "Купить сейчас",
+          totalLabel: "Итого:"
     },
   },
 
   fr: {
     translation: {
+      ...mainPageTranslations.fr,
       homeHeader: "Notre collection de produits",
       searchPlaceholder: "Rechercher un article",
       inputError: "Le champ de recherche est vide !",
@@ -312,11 +826,29 @@ const resources = {
       subscribeNewsletterLine2: "informé des réductions",
       emailPlaceholder: "person@gmail.com",
       copyright: "Droits d'auteur © 2026 TaijituShop. Tous droits réservés.",
+        aboutCompany: "Livraison gratuite dans le monde entier pour toutes les commandes de plus de 100 $",
+        shippingAndReturns1: "Livraison : 3-7 jours ouvrables",
+        shippingAndReturns: "Livraison et retours",
+        description: "Description",
+        reviews: "Avis",
+          like: "J'aime",
+          reply: "Répondre",
+          postReview: "Publier un avis",
+          yourName: "Votre nom:",
+          yourEmail: "Votre e-mail:",
+          yourRatings: "Votre évaluation:",
+          similarProducts: "Produits similaires",
+          productListing: "Liste de produits",
+            categoryLabel: "Catégorie :",
+            addToCart: "Ajouter au panier",
+            buyNow: "Acheter maintenant",
+            totalLabel: "Total:"
     },
   },
 
   aze: {
     translation: {
+      ...mainPageTranslations.aze,
       homeHeader: "Məhsul Kolleksiyamız",
       searchPlaceholder: "Bir Məhsul Axtarın",
       inputError: "Axtarış boşdur!",
@@ -390,11 +922,29 @@ const resources = {
       subscribeNewsletterLine2: "Xəbərdar Olun",
       emailPlaceholder: "person@gmail.com",
       copyright: "Müəlliflik Hüququ © 2026 TaijituShop. Bütün hüquqlar qorunur.",
+        aboutCompany: "100$ üzəri bütün sifarişlərdə ödənişsiz dünya üzrə kargo",
+        shippingAndReturns1: "Teslimat: 3-7 İş Günü",
+        shippingAndReturns: "Kargo və İade",
+        description: "Təsvir",
+        reviews: "Rəylər",
+          like: "Bəyən",
+          reply: "Cavab ver",
+          postReview: "Rəyi Gönder",
+          yourName: "Adınız:",
+          yourEmail: "E-poçt Adresiniz:",
+          yourRatings: "Reytinqiniz:",
+          similarProducts: "Oxşar Məhsullar",
+          productListing: "Məhsul Kataloqu",
+            categoryLabel: "Kateqoriya:",
+          addToCart: "Səbətə Əlavə Et",
+          buyNow: "İndi Al",
+          totalLabel: "Cəmi:"
     },
   },
 
   de: {
     translation: {
+      ...mainPageTranslations.de,
       homeHeader: "Unsere Produktkollektion",
       searchPlaceholder: "Ein Produkt suchen",
       inputError: "Suchfeld ist leer!",
@@ -468,11 +1018,29 @@ const resources = {
       subscribeNewsletterLine2: "Sie über Rabatte informiert",
       emailPlaceholder: "person@gmail.com",
       copyright: "Urheberrecht © 2026 TaijituShop. Alle Rechte vorbehalten.",
+        aboutCompany: "Kostenloser weltweiter Versand für alle Bestellungen über 100 $",
+        shippingAndReturns1: "Lieferung in: 3-7 Werktagen",
+        shippingAndReturns: "Versand & Rückgabe",
+        description: "Beschreibung",
+        reviews: "Bewertungen",
+          like: "Gefällt mir",
+          reply: "Antworten",
+          postReview: "Bewertung abgeben",
+          yourName: "Ihr Name:",
+          yourEmail: "Ihre E-Mail:",
+          yourRatings: "Ihre Bewertung:",
+          similarProducts: "Ähnliche Produkte",
+          productListing: "Produktliste",
+            categoryLabel: "Kategorie:",
+          addToCart: "In den Warenkorb",
+          buyNow: "Jetzt kaufen",
+          totalLabel: "Gesamt:"
     },
   },
 
   es: {
     translation: {
+      ...mainPageTranslations.es,
       homeHeader: "Nuestra Colección de Productos",
       searchPlaceholder: "Buscar un Producto",
       inputError: "¡El campo de búsqueda está vacío!",
@@ -546,11 +1114,29 @@ const resources = {
       subscribeNewsletterLine2: "informado sobre descuentos",
       emailPlaceholder: "person@gmail.com",
       copyright: "Derechos de autor © 2026 TaijituShop. Todos los derechos reservados.",
+        aboutCompany: "Envío gratuito en todo el mundo para todos los pedidos superiores a $100",
+        shippingAndReturns1: "Entrega en: 3-7 Días Hábiles",
+        shippingAndReturns: "Envío y Devoluciones",
+          description: "Descripción",
+          reviews: "Reseñas",
+          like: "Me gusta",
+          reply: "Responder",
+          postReview: "Publicar reseña",
+          yourName: "Tu nombre:",
+          yourEmail: "Tu correo electrónico:",
+          yourRatings: "Tus calificaciones:",
+          similarProducts: "Productos similares",
+          productListing: "Listado de productos",
+            categoryLabel: "Categoría:",
+          addToCart: "Agregar al carrito",
+          buyNow: "Comprar ahora",
+          totalLabel: "Total:"
     },
   },
 
   it: {
     translation: {
+      ...mainPageTranslations.it,
       homeHeader: "La Nostra Collezione di Prodotti",
       searchPlaceholder: "Cerca un Prodotto",
       inputError: "Il campo di ricerca è vuoto!",
@@ -624,6 +1210,23 @@ const resources = {
       subscribeNewsletterLine2: "informato sugli sconti",
       emailPlaceholder: "person@gmail.com",
       copyright: "Copyright © 2026 TaijituShop. Tutti i diritti riservati.",
+        aboutCompany: "Spedizione gratuita in tutto il mondo per tutti gli ordini superiori a $100",
+        shippingAndReturns1: "Consegna in: 3-7 Giorni Lavorativi",
+        shippingAndReturns: "Spedizione e Resi",
+        description: "Descrizione",
+        reviews: "Recensioni",
+          like: "Mi piace",
+          reply: "Rispondi",
+          postReview: "Pubblica recensione",
+          yourName: "Il tuo nome:",
+          yourEmail: "La tua email:",
+          yourRatings: "Le tue valutazioni:",
+          similarProducts: "Prodotti simili",
+          productListing: "Elenco dei prodotti",
+            categoryLabel: "Categoria:",
+          addToCart: "Aggiungi al carrello",
+          buyNow: "Compra ora",
+          totalLabel: "Totale:"
     },
   },
 };

@@ -4,10 +4,17 @@ import Footer from "../components/Footer";
 import { useParams } from "react-router";
 import ProductCard from "../components/ProductCard";
 import { toast } from "react-hot-toast";
+import { useTranslation } from "react-i18next";
 
 const ProductDetail = () => {
   const { id } = useParams();
   const [product, setProduct] = useState(null);
+  const [quantity, setQuantity] = useState(1);
+  const [selectedImage, setSelectedImage] = useState(null);
+  const [selectedStars, setSelectedStars] = useState(0);
+  const [isLiked, setIsLiked] = useState(false);
+  const [similarProducts, setSimilarProducts] = useState([]);
+  const { t } = useTranslation();
 
   useEffect(() => {
     fetch(`https://dummyjson.com/products/${id}`)
@@ -22,12 +29,6 @@ const ProductDetail = () => {
         }
       });
   }, [id]);
-
-  const [quantity, setQuantity] = useState(1);
-  const [selectedImage, setSelectedImage] = useState(null);
-  const [selectedStars, setSelectedStars] = useState(0);
-  const [isLiked, setIsLiked] = useState(false);
-  const [similarProducts, setSimilarProducts] = useState([]);
 
   useEffect(() => {
     if (product && selectedStars > 0) {
@@ -70,7 +71,7 @@ const ProductDetail = () => {
         {product && (
           <div className="py-8 w-full">
             <p className="text-[#7B7B7B] font-normal text-base flex items-center gap-x-2">
-              Product Listing{" "}
+              {t("productListing") || "Product Listing"}{" "}
               <img className="size-4" src="/Vector.svg" alt="" />{" "}
               <span className="text-[#414141]">{product.title}</span>
             </p>
@@ -150,7 +151,7 @@ const ProductDetail = () => {
                 </p>
                 <p className="text-[16px] font-normal mt-3.5 text-[#414141]">
                   <span className="font-semibold">
-                    <span className="font-bold text-xl">·</span> Category:{" "}
+                    <span className="font-bold text-xl">·</span> {t("categoryLabel") || "Category: "}{" "}
                   </span>{" "}
                   {product.category.charAt(0).toUpperCase() +
                     product.category.slice(1)}
@@ -207,15 +208,15 @@ const ProductDetail = () => {
                     onClick={handleAddToCart}
                     className="hover:cursor-pointer hover:bg-white hover:text-[#282828] border hover:border-[#282828] transition-all duration-300 ease-in-out flex items-center justify-center text-[18px] font-bold w-[75%] h-12.25 rounded-full text-white bg-[#282828] py-4 px-6"
                   >
-                    <span>Add to Cart</span>
+                    <span>{t("addToCart") || "Add to Cart"}</span>
                   </button>
                 </div>
                 <button className="hover:cursor-pointer flex mt-4 lg:mt-6 items-center justify-center text-[18px] font-bold w-full h-12.25 rounded-full text-[#282828] border border-[#282828] hover:bg-[#282828] hover:text-white py-4 px-6 transition-all duration-300 ease-in-out">
-                  <span>Buy Now</span>
+                  <span>{t("buyNow") || "Buy Now"}</span>
                 </button>
 
                 <div className="flex items-center justify-between mt-6">
-                  <p className="text-[18px] font-bold text-[#414141]">Total:</p>
+                  <p className="text-[18px] font-bold text-[#414141]">{t("totalLabel") || "Total:"}</p>
                   <p className="text-[18px] font-bold text-[#414141]">
                     ${(product.price * quantity).toFixed(2)}
                   </p>
@@ -225,16 +226,16 @@ const ProductDetail = () => {
                   <div className="flex items-center gap-x-4">
                     <img className="size-7" src="/group.svg" alt="" />
                     <p className="text-[#424242]">
-                      Free worldwide shipping on all orders over $100
+                      {t('aboutCompany') || "Free worldwide shipping on all orders over $100"}
                     </p>
                   </div>
 
                   <div className="flex items-center gap-x-4">
                     <img className="size-7" src="/3d-rotate.svg" alt="" />
                     <p className="text-[#424242]">
-                      Delivers in: 3-7 Working Days{" "}
-                      <span className="font-semibold underline">
-                        Shipping & Return
+                      {t("shippingAndReturns1") || "Delivers in: 3-7 Working Days"}
+                      <span className="font-semibold underline ml-1">
+                        {t('shippingAndReturns') || "Shipping & Returns"}
                       </span>
                     </p>
                   </div>
@@ -245,11 +246,11 @@ const ProductDetail = () => {
             <div className="mt-16 bg-[#F8F8F8] w-full h-fit px-25 py-20">
               <div className="flex items-center text-[30px] lg:text-3xl">
                 <p className="text-[#696969]">
-                  Description{" "}
+                  {t("description") || "Description"}{" "}
                   <span className="font-extralight text-[44px] pl-2 pr-4">
                     |
                   </span>
-                  <span className="font-bold text-[#696969]">Reviews</span>
+                  <span className="font-bold text-[#696969]">{t("reviews") || "Reviews"}</span>
                 </p>
               </div>
 
@@ -291,10 +292,10 @@ const ProductDetail = () => {
 
                       <div className="flex items-center gap-x-4 mt-6">
                         <button className="text-[#414141] font-semibold text-[17px] lg:text-[18px] hover:scale-105 transition-all duration-200 hover:cursor-pointer">
-                          Like
+                          {t("like") || "Like"}
                         </button>
                         <button className="text-[#414141] font-semibold text-[17px] lg:text-[18px] hover:scale-105 transition-all duration-200 hover:cursor-pointer">
-                          Reply
+                          {t("reply") || "Reply"}
                         </button>
                         <span className="text-[#7B7B7B] text-[16px] lg:text-[18px]">
                           10m
@@ -343,10 +344,10 @@ const ProductDetail = () => {
 
                       <div className="flex items-center gap-x-4 mt-6">
                         <button className="text-[#414141] font-semibold text-[17px] lg:text-[18px] hover:scale-105 transition-all duration-200 hover:cursor-pointer">
-                          Like
+                          {t("like") || "Like"}
                         </button>
                         <button className="text-[#414141] font-semibold text-[17px] lg:text-[18px] hover:scale-105 transition-all duration-200 hover:cursor-pointer">
-                          Reply
+                          {t("reply") || "Reply"}
                         </button>
                         <span className="text-[#7B7B7B] text-[16px] lg:text-[18px]">
                           5m
@@ -395,10 +396,10 @@ const ProductDetail = () => {
 
                       <div className="flex items-center gap-x-4 mt-6">
                         <button className="text-[#414141] font-semibold text-[17px] lg:text-[18px] hover:scale-105 transition-all duration-200 hover:cursor-pointer">
-                          Like
+                          {t("like") || "Like"}
                         </button>
                         <button className="text-[#414141] font-semibold text-[17px] lg:text-[18px] hover:scale-105 transition-all duration-200 hover:cursor-pointer">
-                          Reply
+                          {t("reply") || "Reply"}
                         </button>
                         <span className="text-[#7B7B7B] text-[16px] lg:text-[18px]">
                           25m
@@ -417,7 +418,7 @@ const ProductDetail = () => {
                     <div className="grid grid-cols-2 gap-x-6 mb-6">
                       <div>
                         <p className="text-[#3D3D3D] text-[16px] lg:text-[18px] font-medium mb-2">
-                          Your Name:
+                          {t("yourName") || "Your Name:"}
                         </p>
                         <input
                           placeholder="John Doe"
@@ -427,7 +428,7 @@ const ProductDetail = () => {
                       </div>
                       <div>
                         <p className="text-[#3D3D3D] text-[16px] lg:text-[18px] font-medium mb-2">
-                          Your Email:
+                          {t("yourEmail") || "Your Email:"}
                         </p>
                         <input
                           placeholder="person@gmail.com"
@@ -448,7 +449,7 @@ const ProductDetail = () => {
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-x-3">
                         <p className="text-[#3D3D3D] text-[16px] lg:text-[18px] font-medium">
-                          Your Ratings:
+                          {t("yourRatings") || "Your Ratings:"}
                         </p>
                         <div className="flex items-center gap-x-1">
                           {[1, 2, 3, 4, 5].map((star) => (
@@ -468,7 +469,7 @@ const ProductDetail = () => {
                       </div>
 
                       <button className="bg-[#282828] text-white font-bold px-8 py-3 rounded-full hover:cursor-pointer hover:bg-white hover:text-[#282828] hover:border-[#282828] border transition-all duration-300 flex items-center gap-x-2">
-                        <span>Post Review</span>
+                        <span>{t("postReview") || "Post Review"}</span>
                         <span className="text-lg">→</span>
                       </button>
                     </div>
@@ -479,7 +480,7 @@ const ProductDetail = () => {
 
             <div className="mt-42">
               <p className="text-[#3D3D3D] text-[36px] font-bold mb-8">
-                Similar Products
+                {t("similarProducts") || "Similar Products"}
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">

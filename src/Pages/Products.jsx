@@ -2,14 +2,17 @@ import React, { useEffect, useState } from "react";
 import ProductCard from "../components/ProductCard";
 import { toast } from "react-hot-toast";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router";
 import useHeaderStore from "../stores/headerStore";
 import toCapitalize from "../utilities/toCapitalize";
 
 const Products = () => {
+  const location = useLocation();
+  const urlSearchText = new URLSearchParams(location.search).get("search") || "";
   const [total, setTotal] = useState(0);
   const [page, setPage] = useState(1);
   const [products, setProducts] = useState([]);
-  const [searchText, setSearchText] = useState("");
+  const [searchText, setSearchText] = useState(urlSearchText);
 
   const { selectedCategory } = useHeaderStore();
 
@@ -17,6 +20,7 @@ const Products = () => {
 
   useEffect(() => {
     if (selectedCategory === null) {
+      if (urlSearchText) return;
       // "All" seçildiyi zaman
       fetch(`https://dummyjson.com/products?skip=0`)
         .then((res) => res.json())
@@ -37,16 +41,21 @@ const Products = () => {
           setSearchText("");
         });
     }
-  }, [selectedCategory]);
+  }, [selectedCategory, urlSearchText]);
 
   useEffect(() => {
+    if (page === 1 || searchText.length > 3 || selectedCategory) return;
+
     fetch(`https://dummyjson.com/products?skip=${(page - 1) * 30}`)
       .then((res) => res.json())
       .then((data) => {
         setTotal(data.total);
-        setProducts([...products, ...data.products]);
+        setProducts((currentProducts) => [
+          ...currentProducts,
+          ...data.products,
+        ]);
       });
-  }, [page]);
+  }, [page, searchText, selectedCategory]);
 
   useEffect(() => {
     if (searchText.length > 3) {

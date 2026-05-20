@@ -8,7 +8,9 @@ const CART_STORAGE_KEY = "taijitu_cart";
 const Basket = () => {
   const { t } = useTranslation();
   const [products, setProducts] = useState([]);
-  const [cartItems, setCartItems] = useState([]);
+  const [cartItems, setCartItems] = useState(() =>
+    JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]"),
+  );
 
   const subtotal = cartItems.reduce(
     (sum, item) => sum + (item.price || 0) * (item.quantity || 1),
@@ -74,9 +76,6 @@ const Basket = () => {
   };
 
   useEffect(() => {
-    const storedCart = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
-    setCartItems(storedCart);
-
     fetch(`https://dummyjson.com/products?limit=4`)
       .then((res) => res.json())
       .then((data) => setProducts(data.products));

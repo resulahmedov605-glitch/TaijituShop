@@ -5,29 +5,29 @@ const Footer = () => {
   const { t } = useTranslation();
 
   return (
-    <div className="mt-42 bg-[#666666] w-full h-fit overflow-hidden">
-      <div className="px-25 py-14 flex items-center justify-center">
+    <div className="mt-20 h-fit w-full overflow-hidden bg-[#666666] lg:mt-42">
+      <div className="flex items-center justify-center px-4 py-10 sm:px-8 lg:px-25 lg:py-14">
         <img
-          className="select-none w-350 2xl:w-500"
+          className="w-full max-w-300 select-none 2xl:max-w-500"
           src="/Frame 172.svg"
           alt=""
         />
       </div>
 
-      <div className="bg-[#3D3D3D] w-full h-fit">
-        <div className="px-25 py-37.5 flex flex-col w-full max-w-[1600px] mx-auto items-center justify-center">
-          <div className="py-20 flex flex-col items-center justify-center text-center mb-10 -mt-15">
+      <div className="h-fit w-full bg-[#3D3D3D]">
+        <div className="mx-auto flex w-full max-w-[1600px] flex-col items-center justify-center px-4 py-16 sm:px-8 lg:px-25 lg:py-37.5">
+          <div className="-mt-8 mb-8 flex flex-col items-center justify-center py-10 text-center lg:-mt-15 lg:mb-10 lg:py-20">
             <img
-              className="select-none size-35 2xl:size-50 -mb-5"
+              className="-mb-4 size-28 select-none sm:size-35 2xl:size-50"
               src="/Main.svg"
               alt=""
             />
 
-            <p className="text-[#FAFAFA] text-[33px] 2xl:text-[44px] font-normal">
+            <p className="text-[26px] font-normal text-[#FAFAFA] sm:text-[33px] 2xl:text-[44px]">
               {t("subscribeNewsletterLine1")} <br /> {t("subscribeNewsletterLine2")}
             </p>
 
-            <div className="relative w-full max-w-88 2xl:max-w-94 mt-10">
+            <div className="relative mt-8 w-full max-w-88 2xl:max-w-94 lg:mt-10">
               <input
                 placeholder={t("emailPlaceholder")}
                 type="email"
@@ -40,8 +40,8 @@ const Footer = () => {
           </div>
 
           <div className="w-full h-fit">
-            <div className="px-25 flex items-center justify-center">
-              <div className="w-full grid grid-cols-5 gap-x-24 text-[#FAFAFA]">
+            <div className="flex items-center justify-center px-0 lg:px-25">
+              <div className="grid w-full grid-cols-1 gap-10 text-[#FAFAFA] sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 xl:gap-x-16 2xl:gap-x-24">
                 <div className="flex flex-col gap-y-8 2xl:gap-y-10">
                   <h3 className="text-[17px] 2xl:text-[19px] font-normal uppercase tracking-wider text-[#9A9A9A]">
                     Products
@@ -248,8 +248,8 @@ const Footer = () => {
 
         <hr className="w-full border-t border-[#DDDDDD]" />
 
-        <div className="w-full flex items-center justify-center py-8">
-          <p className="text-white text-[17px] font-normal">
+        <div className="flex w-full items-center justify-center px-4 py-8 text-center">
+          <p className="text-[15px] font-normal text-white sm:text-[17px]">
             {t("copyright")}
           </p>
         </div>

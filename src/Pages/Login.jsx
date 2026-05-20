@@ -45,11 +45,11 @@ const Login = () => {
   };
 
   return (
-    <div className="px-25 py-8">
-      <div className="flex items-stretch justify-stretch rounded-[10px] border border-[#DEDFE1] w-full">
-        <div className="w-full h-full pt-7.5 pb-32 pl-10 pr-12">
-          <h2 className="text-4xl font-bold text-[#3D3D3D] mb-4">{t("login")}</h2>
-          <p className="text-[#949494] mb-13.5">
+    <div className="px-4 py-8 sm:px-6 lg:px-25">
+      <div className="flex w-full flex-col items-stretch justify-stretch overflow-hidden rounded-[10px] border border-[#DEDFE1] lg:flex-row">
+        <div className="h-full w-full px-6 py-8 sm:px-10 lg:pb-32 lg:pl-10 lg:pr-12 lg:pt-7.5">
+          <h2 className="mb-4 text-3xl font-bold text-[#3D3D3D] sm:text-4xl">{t("login")}</h2>
+          <p className="mb-10 text-[#949494] lg:mb-13.5">
             {t("dontHaveAccount")}{" "}
             <Link to="/signup" className="underline text-[#2B2B2B]">
               {t("createAccount")}
@@ -58,7 +58,7 @@ const Login = () => {
           <form className="flex flex-col gap-y-7" onSubmit={handleLogin}>
             <div className="flex flex-col gap-y-2.5">
               <label>{t("enterEmailOrPhone")}</label>
-              <div className="w-full h-13 border-2 border-[#00000026] text-md 2xl:text-lg py-2.5 px-3.5 rounded-full shadow-sm transition-all duration-300 focus-within:border-black focus-within:shadow-md">
+              <div className="h-13 w-full rounded-full border-2 border-[#00000026] px-3.5 py-2.5 text-md shadow-sm transition-all duration-300 focus-within:border-black focus-within:shadow-md 2xl:text-lg">
                 <input
                   type="text"
                   placeholder="michael.joe@xmail.com"
@@ -70,7 +70,7 @@ const Login = () => {
             </div>
             <div className="flex flex-col gap-y-2.5">
               <label>{t("enterPassword")}</label>
-              <div className="flex items-center w-full h-13 border-2 text-md 2xl:text-lg border-[#00000026] py-2.5 px-3.5 rounded-full shadow-sm transition-all duration-300 focus-within:shadow-md focus-within:border-black">
+              <div className="flex h-13 w-full items-center rounded-full border-2 border-[#00000026] px-3.5 py-2.5 text-md shadow-sm transition-all duration-300 focus-within:border-black focus-within:shadow-md 2xl:text-lg">
                 <input
                   type={showPassword ? "text" : "password"}
                   placeholder="******"
@@ -138,7 +138,7 @@ const Login = () => {
             </Link>
           </form>
         </div>
-        <div className="w-full overflow-hidden rounded-r-[10px]">
+        <div className="hidden w-full overflow-hidden lg:block lg:rounded-r-[10px]">
           <img
             src="/intro.jpg"
             alt="intro"

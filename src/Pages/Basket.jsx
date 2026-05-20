@@ -82,11 +82,12 @@ const Basket = () => {
   }, []);
 
   return (
-    <div className="px-25 py-8">
-      <div className="mb-42.5">
-        <div className="w-full grid grid-cols-3 gap-8">
-          <div className="col-span-2">
-            <table className="w-full border-separate border-spacing-0 shadow-lg rounded-2xl overflow-hidden">
+    <div className="px-4 py-8 sm:px-6 lg:px-25">
+      <div className="mb-20 lg:mb-42.5">
+        <div className="grid w-full grid-cols-1 gap-8 lg:grid-cols-3">
+          <div className="lg:col-span-2">
+            <div className="hidden overflow-x-auto lg:block">
+            <table className="w-full min-w-[820px] border-separate border-spacing-0 overflow-hidden rounded-2xl shadow-lg">
               <thead>
                 <tr className="text-white h-20">
                   <th className="w-10 bg-[#A6A6A6]"></th>
@@ -211,9 +212,113 @@ const Basket = () => {
                 )}
               </tbody>
             </table>
+            </div>
+
+            <div className="grid gap-4 lg:hidden">
+              {cartItems.length === 0 ? (
+                <div className="rounded-2xl border border-[#EAEAEA] bg-white p-8 text-center text-lg font-medium text-[#717171] shadow-md">
+                  {t("basketEmpty")}
+                </div>
+              ) : (
+                cartItems.map((item) => {
+                  const itemTotal = (item.price || 0) * (item.quantity || 1);
+
+                  return (
+                    <div
+                      key={item.id}
+                      className="rounded-2xl border border-[#EAEAEA] bg-white p-4 shadow-md"
+                    >
+                      <div className="flex gap-4">
+                        <img
+                          src={item.thumbnail || "/logo-70.svg"}
+                          alt="product"
+                          className="size-24 shrink-0 rounded-xl border border-[#EAEAEA] bg-[#D9D9D9] object-cover"
+                        />
+                        <div className="min-w-0 flex-1">
+                          <div className="flex items-start justify-between gap-3">
+                            <h3 className="text-base font-semibold text-[#414141]">
+                              {item.title || "Product Name"}
+                            </h3>
+                            <button
+                              type="button"
+                              onClick={() => handleRemoveItem(item.id)}
+                              className="rounded-md p-1 transition-colors hover:bg-gray-100"
+                              aria-label="Remove item"
+                            >
+                              <img src="/Delete.svg" alt="" className="size-5" />
+                            </button>
+                          </div>
+                          <p className="mt-1 text-sm text-[#949494]">
+                            {t("price")}: ${item.price}
+                          </p>
+                          <p className="mt-1 text-sm font-semibold text-[#6d6d6d]">
+                            {t("total")}: ${itemTotal}
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="mt-4 flex items-center justify-between">
+                        <span className="text-sm font-medium text-[#414141]">
+                          {t("quantity")}
+                        </span>
+                        <div className="flex h-12 w-36 items-center justify-between rounded-full border border-[#D7D7D7] px-3 text-[18px] font-bold text-[#414141]">
+                          <button
+                            type="button"
+                            className={`inline-flex size-8 items-center justify-center rounded-full transition-all duration-150 ease-in-out ${
+                              (item.quantity || 1) === 1
+                                ? "cursor-not-allowed opacity-35"
+                                : "hover:bg-[#F4F4F4] active:scale-95"
+                            }`}
+                            onClick={() => handleDecrease(item.id)}
+                            disabled={(item.quantity || 1) === 1}
+                          >
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="20"
+                              height="20"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="#000000"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              <path d="M5 12h14" />
+                            </svg>
+                          </button>
+                          <span className="min-w-6 text-center text-lg">
+                            {item.quantity || 1}
+                          </span>
+                          <button
+                            type="button"
+                            className="inline-flex size-8 items-center justify-center rounded-full transition-all duration-150 ease-in-out hover:bg-[#F4F4F4] active:scale-95"
+                            onClick={() => handleIncrease(item.id)}
+                          >
+                            <svg
+                              xmlns="http://www.w3.org/2000/svg"
+                              width="20"
+                              height="20"
+                              viewBox="0 0 24 24"
+                              fill="none"
+                              stroke="#000000"
+                              strokeWidth="2"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            >
+                              <path d="M5 12h14" />
+                              <path d="M12 5v14" />
+                            </svg>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  );
+                })
+              )}
+            </div>
           </div>
 
-          <div className="col-span-1 shadow-xl sticky top-8 h-fit">
+          <div className="h-fit shadow-xl lg:sticky lg:top-8">
             <div className="bg-[#A6A6A6] rounded-t-2xl p-5 h-20 flex items-center text-white shadow-lg justify-between">
               <h2 className="text-[22px] font-light bg-[#A6A6A6]">{t("cartTotal")}</h2>
               <h2 className="text-[22px] font-bold bg-[#A6A6A6]">{t("amount")}</h2>
@@ -248,10 +353,10 @@ const Basket = () => {
       </div>
 
       
-      <p className="text-4xl font-bold">{t("youMayAlsoLike")}</p>
+      <p className="text-3xl font-bold sm:text-4xl">{t("youMayAlsoLike")}</p>
       <div
         id="products"
-        className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-4 gap-x-8 gap-y-16 mt-8"
+        className="mt-8 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 xl:grid-cols-4 2xl:grid-cols-4 lg:gap-y-16"
       >
         {products.map((p) => (
           <ProductCard key={p.id} product={p} />

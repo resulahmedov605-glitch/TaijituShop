@@ -77,8 +77,8 @@ const Products = () => {
   }, [searchText]);
   return (
     <div>
-      <div className="px-55 py-8">
-        <h2 className="text-4xl font-bold text-[#3D3D3D]">{t("homeHeader")}</h2>
+      <div className="px-4 py-8 sm:px-6 lg:px-16 xl:px-25 2xl:px-55">
+        <h2 className="text-3xl font-bold text-[#3D3D3D] sm:text-4xl">{t("homeHeader")}</h2>
         <div
           id="searchbar"
           className="flex shadow-md items-center justify-between h-14 w-full rounded-full pl-5 pr-2 py-2 border-2 border-[#00000026] my-8 transition-all duration-300 focus-within:border-black"
@@ -88,7 +88,7 @@ const Products = () => {
             onChange={(e) => setSearchText(e.target.value)}
             type="text"
             placeholder={t("searchPlaceholder")}
-            className="w-full h-full outline-none text-base font-normal text-black placeholder:text-[#5F5F5F]"
+            className="h-full w-full min-w-0 outline-none text-base font-normal text-black placeholder:text-[#5F5F5F]"
           />
           <button
             onClick={() => {
@@ -120,16 +120,16 @@ const Products = () => {
         ) : (
           <div
             id="products"
-            className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-x-8 gap-y-16 mt-8"
+            className="mt-8 grid grid-cols-1 gap-x-8 gap-y-12 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 2xl:gap-y-16"
           >
             {products.map((p) => (
-              <ProductCard product={p} />
+              <ProductCard key={p.id} product={p} />
             ))}
           </div>
         )}
         <div className="flex items-center justify-center">
           <button
-            className="bg-[#282828] py-4 px-6 hover:cursor-pointer rounded-full text-white text-xl font-semibold flex items-center gap-2 transition-transform duration-300 ease-out hover:scale-105 active:scale-95 mt-10"
+            className="mt-10 flex items-center gap-2 rounded-full bg-[#282828] px-6 py-4 text-base font-semibold text-white transition-transform duration-300 ease-out hover:scale-105 hover:cursor-pointer active:scale-95 sm:text-xl"
             onClick={() => {
               setPage(page + 1);
               toast.success(

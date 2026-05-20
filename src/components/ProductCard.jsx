@@ -42,23 +42,23 @@ const ProductCard = ({ product }) => {
       to={`/products/${product.id}`}
       className="group flex flex-col gap-y-3 rounded-2xl p-2 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-xl"
     >
-      <div className="h-90 w-full overflow-hidden rounded-[14px] bg-linear-to-tl from-[#cecece] to-[#797979] hover:from-[#6b6b6b] hover:to-[#cecece] transition-colors duration-300">
+      <div className="h-64 w-full overflow-hidden rounded-[14px] bg-linear-to-tl from-[#cecece] to-[#797979] transition-colors duration-300 hover:from-[#6b6b6b] hover:to-[#cecece] sm:h-80 lg:h-90">
         <img
           src={product.thumbnail}
           alt={product.title}
           className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-110 group-hover:rotate-3 shadow-lg"
         />
       </div>
-      <p className="text-[22px] font-normal text-[#404040] transition-colors duration-300 group-hover:text-[#1f1f1f]">
+      <p className="text-[18px] font-normal text-[#404040] transition-colors duration-300 group-hover:text-[#1f1f1f] sm:text-[22px]">
         {product.title}
       </p>
-      <p className="text-[17px] font-normal text-[#6b6b6b] transition-colors duration-300 group-hover:text-[#343434]">
+      <p className="text-[14px] font-normal text-[#6b6b6b] transition-colors duration-300 group-hover:text-[#343434] sm:text-[17px]">
         {product.description.length > 130
           ? product.description.substring(0, 130) + "..."
           : product.description}
       </p>
       <div className="flex items-center justify-between">
-        <p className="transition-colors duration-300 text-[18px] font-semibold text-[#5a5a5a] group-hover:text-[#000000]">
+        <p className="text-[16px] font-semibold text-[#5a5a5a] transition-colors duration-300 group-hover:text-[#000000] sm:text-[18px]">
           ${product.price.toFixed(2)}
         </p>
         <button
